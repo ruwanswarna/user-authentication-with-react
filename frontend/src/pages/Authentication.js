@@ -29,11 +29,6 @@ export async function authAction({ request, params }) {
 		body: JSON.stringify(authData),
 	});
 
-		const resData = await response.parse();
-		const token = resData.token;
-
-
-
 	if (response.status === 422 || response.status === 401) {
 		return response;
 	}
@@ -48,6 +43,12 @@ export async function authAction({ request, params }) {
 	}
 
 	//soon: we will manage the permission token
+	const resData = await response.json();
+	const token = resData.token;
+  localStorage.setItem("token", token);
+  // const authToken =  localStorage.getItem("token");
+  // localStorage.removeItem('token');
 
 	return redirect("/");
 }
+ 
