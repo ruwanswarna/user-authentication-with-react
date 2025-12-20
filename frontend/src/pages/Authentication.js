@@ -1,7 +1,45 @@
-import AuthForm from '../components/AuthForm';
+import AuthForm from "../components/AuthForm";
+import { redirect } from "react-router-dom";
 
 function AuthenticationPage() {
-  return <AuthForm />;
+	return <AuthForm />;
 }
 
 export default AuthenticationPage;
+
+export async function authAction({ request, params }) {
+	const searchParams = new URL(request.url).searchParams; //search params object
+	const mode = searchParams.get("mode") || "login";
+
+	if (mode !== "login" && mode !== "signup") {
+		throw new Response(JSON.stringify({ message: "Unsupported mode" }), {
+			statue: 422,
+		});
+	}
+
+	const data = await request.formData();
+	const authData = {
+		email: data.get("email"),
+		password: data.get("password"),
+	};
+
+	const response = await fetch(`http://localhost:8080/${mode}`,{
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(authData),
+  });
+
+  if(response.status === 422 || response.status === 401){
+    return response;
+  }
+
+  if(!response.ok){
+    throw new Response(JSON.stringify({ message: "Could not authenticate user" }), {
+			statue: 500,
+		});
+  }
+
+  //soon: we will manage the permission token
+
+  return redirect("/")
+}

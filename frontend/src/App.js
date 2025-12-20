@@ -9,7 +9,7 @@ import EventDetailPage, {
 import EventsPage, { loader as eventsLoader } from './pages/Events';
 import EventsRootLayout from './pages/EventsRoot';
 import HomePage from './pages/Home';
-import AuthenticationPage from './pages/Authentication';
+import AuthenticationPage, { authAction } from './pages/Authentication';
 import NewEventPage from './pages/NewEvent';
 import RootLayout from './pages/Root';
 import { action as manipulateEventAction } from './components/EventForm';
@@ -22,7 +22,7 @@ const router = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <HomePage /> },
-      {path: 'auth', element: <AuthenticationPage/>},
+      {path: 'auth', element: <AuthenticationPage/>, action: authAction},
       {
         path: 'events',
         element: <EventsRootLayout />,
