@@ -4,6 +4,7 @@ import {
 	useNavigation,
 	useSubmit,
 } from "react-router-dom";
+import { useEffect } from "react";
 
 import MainNavigation from "../components/MainNavigation";
 import { getAuthToken, getTokenDuration } from "../util/auth";
