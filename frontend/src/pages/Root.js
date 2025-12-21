@@ -16,7 +16,7 @@ function RootLayout() {
 	const tokenDuration = getTokenDuration();
 	useEffect(() => {
 		if (!token ) {
-			return;
+			return null;
 		}
     if(token === "EXPIRED"){
       submit(null, {action: '/logout', method:'post'});
