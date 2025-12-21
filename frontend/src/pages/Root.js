@@ -1,19 +1,40 @@
-import { Outlet, useNavigation } from 'react-router-dom';
+import {
+	Outlet,
+	useLoaderData,
+	useNavigation,
+	useSubmit,
+} from "react-router-dom";
 
-import MainNavigation from '../components/MainNavigation';
+import MainNavigation from "../components/MainNavigation";
+import { getAuthToken, getTokenDuration } from "../util/auth";
 
 function RootLayout() {
-  // const navigation = useNavigation();
+	// const navigation = useNavigation();
+	const token = useLoaderData();
+	const submit = useSubmit();
+	const tokenDuration = getTokenDuration();
+	useEffect(() => {
+		if (!token ) {
+			return;
+		}
+    if(token === "EXPIRED"){
+      submit(null, {action: '/logout', method:'post'});
+      return;
+    }
+		setTimeout(() => {
+			submit(null, { method: "post", action: "/logout" });
+		}, tokenDuration);
+	}, [token, submit]);
 
-  return (
-    <>
-      <MainNavigation />
-      <main>
-        {/* {navigation.state === 'loading' && <p>Loading...</p>} */}
-        <Outlet />
-      </main>
-    </>
-  );
+	return (
+		<>
+			<MainNavigation />
+			<main>
+				{/* {navigation.state === 'loading' && <p>Loading...</p>} */}
+				<Outlet />
+			</main>
+		</>
+	);
 }
 
 export default RootLayout;
